@@ -1,0 +1,23 @@
+{
+  "name": "ac-name-book",
+  "version": "1.2.0",
+  "date": "2026-12-01",
+  "status": "published",
+  "installed": true,
+  "publicly_published": true,
+  "approved_examples": [
+    "sun-shuyue"
+  ],
+  "reference_pages": 54,
+  "reference_export_attachments_embedded": false,
+  "validation": "references/validation-status.md",
+  "licenses": "NOTICE.md",
+  "installation_scope": "author_local_machine",
+  "code_license": "AGPL-3.0-only",
+  "original_content_license": "CC-BY-4.0; third-party resources retain their own licenses",
+  "workflow": "references/collaboration.md",
+  "project_state_template": "assets/project-state.template.json",
+  "published_date": "2026-12-02",
+  "repository_url": "https://github.com/19archan88/ac-name-book",
+  "release_url": "https://github.com/19archan88/ac-name-book/releases/tag/v1.2.0"
+}

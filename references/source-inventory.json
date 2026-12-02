@@ -1,0 +1,228 @@
+{
+  "read_date": "2026-12-01",
+  "scope": "指定目录中的主共识、三份历史整合、用户确认、逐部交付和继承记录。未把全部辅助图片/代码/历史快照声称为本轮完整审计。",
+  "sources": [
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/《姓名之书》初步定稿页面整合与实物核对待确认稿.md",
+      "sha256": "86b54f0732c4d4ffd1f9dd49f189e839d1fbf68ca8ff77c3dfb7e127a74c0e35",
+      "bytes": 43071,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/《姓名之书》原始对话整合与现行共识待确认稿.md",
+      "sha256": "0a8b2b827c38aa3ee0e9a3291f90d9ca92cf751fe62dc4467c6d54c586af8e44",
+      "bytes": 43572,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/《姓名之书》用户确认记录与变更对照_2026-11-26.md",
+      "sha256": "ad5f1bbea44158549eca9335652313e5313f0efb8aec1da3fc33108eaea7131a",
+      "bytes": 19641,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/《姓名之书》过程沉淀结论整合与现行规则待确认稿.md",
+      "sha256": "a67e496a079049adce8879c720c3a48c54cc1bcf0041de45bbe7345615379af3",
+      "bytes": 48098,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/《姓名之书》阶段成果总整合与正式创作共识待确认稿.md",
+      "sha256": "d19715f68534590d344f01e828004162a29af41d596d168695f2d16375aea57c",
+      "bytes": 94508,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/当前执行状态_2026-11-26.md",
+      "sha256": "07669bc3ab56b4533f9c4457f6a68e67dfb2998d1c805a61cbec70f20594dd94",
+      "bytes": 838,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/执行更新_2026-11-27.md",
+      "sha256": "5bb17ff94eaded1f9e80db93504881c8512c491a082704c81411fe511a70c218",
+      "bytes": 467,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/执行更新_2026-11-27_在部.md",
+      "sha256": "076e275df2a279e5cb2bea0505ba92c1b9b7407d8559f684852df3f809155615",
+      "bytes": 423,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/执行更新_2026-11-27_在部v2.md",
+      "sha256": "89ec8d9acb64861f7968ad368d5ecac609aa693ab31283e155fe3d3d9c932959",
+      "bytes": 346,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "阶段成果梳理/04 整合理解与共识/执行更新_2026-11-27_来部.md",
+      "sha256": "b3fc533a5c64c709a43d9763ab4a23daad53aa5376ae9a648e37468b1034b80e",
+      "bytes": 517,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/01 卷首·始/候选交付_v1/卷首·始_交付与审计记录.md",
+      "sha256": "c92f6710d87bc5a0acfe94251dab42278847b88bf36e8b58c14a1cc60218f370",
+      "bytes": 7985,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/01 卷首·始/候选交付_v2/卷首·始_交付与审计记录.md",
+      "sha256": "6588fce43d34c830ef57eeb0523d0d67a9ecffe12327cecfda929ae14ecd8295",
+      "bytes": 2419,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/01 卷首·始/制作与审计/封皮材质生成记录.md",
+      "sha256": "f1bdd9d214c12db78f6508c6fa27f9643eab6ae1289abc7d43e986bc310a81bc",
+      "bytes": 1340,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/01 卷首·始/制作与审计/规则与反馈记录.md",
+      "sha256": "d1e767faf64a36c0df469a2ce1a5bc51c1ebfdcb62ce1bec6506b196e1409c27",
+      "bytes": 2053,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/01 卷首·始/制作与审计_v2/封皮材质生成记录.md",
+      "sha256": "f1bdd9d214c12db78f6508c6fa27f9643eab6ae1289abc7d43e986bc310a81bc",
+      "bytes": 1340,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/01 卷首·始/制作与审计_v2/规则与反馈记录.md",
+      "sha256": "6588fce43d34c830ef57eeb0523d0d67a9ecffe12327cecfda929ae14ecd8295",
+      "bytes": 2419,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/02 来/候选交付_v1/来部_交付与审计记录.md",
+      "sha256": "6cb312c13f46dd434a4659b3ef291ac17221a3c09be0d81878fb8a2eaa241f5e",
+      "bytes": 5863,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/02 来/制作与审计/后续继承记录.md",
+      "sha256": "9910c10f0643576645795f1f050ce4a58b2d9f67f6681c43cd5051671fdeaa32",
+      "bytes": 1034,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/03 在/候选交付_v1/在部_交付与审计记录.md",
+      "sha256": "a4d65937e2d1c9c369e9d89fbdd735e020a0107e556859ef76888a660ae59865",
+      "bytes": 4490,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/03 在/候选交付_v2/在部_交付与审计记录.md",
+      "sha256": "2d506a0b461427b8c208a7520cf927fc316c608df0c041e8b17f10262d0b0993",
+      "bytes": 2476,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/03 在/制作与审计/后续继承记录.md",
+      "sha256": "2db0ae45ce8d610690ecf43185d95fa47d90c656352ce32436314ccebb9e10d0",
+      "bytes": 1685,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/03 在/制作与审计_v2/后续继承记录.md",
+      "sha256": "30f58ac9069c3eba419bfa30b7a7fdf3f89983cd1eccebdbf5909274d3a751e9",
+      "bytes": 940,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/04 去/候选交付_v1/去部_交付与审计记录.md",
+      "sha256": "292464404ae475fd8e3689f94ddf8ff12a6dce800267c0c162ff8be1574e97d1",
+      "bytes": 3287,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/04 去/制作与审计/后续继承记录.md",
+      "sha256": "e937948869c34304ca8aa63c37ebfcaeb9bc5baa8342cef24d7b470068f06359",
+      "bytes": 1258,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/05 终/候选交付_v1/终部_交付与审计记录.md",
+      "sha256": "36bcf7e984ada3943e3b89520fa7d90e8ac86376e621286ee94310589757d4e5",
+      "bytes": 3397,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/05 终/候选交付_v2/终部_交付与审计记录.md",
+      "sha256": "8e076cad54dd43312142a45b765a8d8a783aa1ced04302713150b8b3cbe69e3c",
+      "bytes": 1892,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/05 终/制作与审计/后续继承记录.md",
+      "sha256": "83e70871aa7404700965d23634d40704d4ddf5fdca6ca681e6fe84102b5ae0fd",
+      "bytes": 1147,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/05 终/制作与审计_v2/后续继承记录.md",
+      "sha256": "2c61c300837719cbf4d0f869cd6f997a09fa8dd9795c7ed3cb32a41136f4b333",
+      "bytes": 969,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/README.md",
+      "sha256": "0f3d3f4cdf746c84288c4b0de3a48cac70cd804ccbf8cbe368cf3337536bbae5",
+      "bytes": 824,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/01 卷首·始/用户确认记录_v2.json",
+      "sha256": "c70a749a3fa34ebbafbe69b91f270803d0c9b3ed5f748e6fc573451a1914958a",
+      "bytes": 419,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/02 来/用户确认记录_v1.json",
+      "sha256": "34f5be5bb6f161d6d1ffcc8d8a015b90afeae3bf0e0f1b00fb07e781cca4aff0",
+      "bytes": 1190,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/03 在/用户确认记录_v2.json",
+      "sha256": "bad156ad787d2d27e22762ef9e235e64f428838d0826b9b713d089d644cdfc7a",
+      "bytes": 1623,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/04 去/用户确认记录_v1.json",
+      "sha256": "5aeb3e0184cfe10d6e761f06658dbc4311d569eb8ce1a6f4a343cf51f85e9167",
+      "bytes": 1543,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/02 来/制作与审计/事实校订确认.json",
+      "sha256": "82e8df77c7aa8b322f7e4812202b771e468e344d950bfa132753d9715b7cd842",
+      "bytes": 74,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/03 在/制作与审计/事实校订确认.json",
+      "sha256": "e2d0040b4fba4867b45c3904045a017815da46b66eb7eeac3887d6a29f3d0bc1",
+      "bytes": 212,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/03 在/制作与审计_v2/事实校订确认.json",
+      "sha256": "e2d0040b4fba4867b45c3904045a017815da46b66eb7eeac3887d6a29f3d0bc1",
+      "bytes": 212,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    },
+    {
+      "file": "正式创作/04 去/制作与审计/事实校订确认.json",
+      "sha256": "a750ae7111fcbca13df59dacbc5c82d1e6a03ddc962c65e89a7c7cd4f330b00d",
+      "bytes": 142,
+      "use": "制作原则、确认或后续覆盖依据；具体落实见source-decisions.md"
+    }
+  ]
+}

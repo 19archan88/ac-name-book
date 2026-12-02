@@ -1,0 +1,24 @@
+{
+  "pages": 54,
+  "page_markup_unchanged": true,
+  "narration_data_unchanged": true,
+  "embedded_export_payloads": 0,
+  "redistributed_proprietary_fonts": 0,
+  "modes": {
+    "original": {
+      "footer_overlaps": [],
+      "javascript_errors": []
+    },
+    "slim": {
+      "footer_overlaps": [],
+      "javascript_errors": []
+    },
+    "open-fallback": {
+      "footer_overlaps": [],
+      "javascript_errors": []
+    }
+  },
+  "interaction": "directory_54_last_page_export_notice_print_menu_320_390_width_and_mock_speech_pass",
+  "local_font_96dpi_different_pages": [],
+  "deduplicated_texture_54_page_96dpi_comparison": "all identical"
+}

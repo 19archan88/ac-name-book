@@ -1,0 +1,8 @@
+# Tested in an isolated Python environment; browser and Poppler are external.
+playwright==1.65.2
+PyMuPDF==2.2
+pypdf==6.21.4
+fonttools[woff]==4.69.1
+lxml==6.1.1
+Pillow==13.0.0
+brotli==1.2.1

@@ -1,0 +1,36 @@
+{
+  "version": "1.2.0",
+  "date": "2026-12-01",
+  "public_info_authorization": {
+    "author": "阿昌",
+    "quote": "孙书悦成品里的信息都可以公开",
+    "scope": "孙书悦参考案例"
+  },
+  "examples": [
+    "examples/sun-shuyue/《姓名之书——孙书悦的名字故事》-成品.html",
+    "examples/sun-shuyue/《姓名之书——孙书悦的名字故事》_内容-成品.md"
+  ],
+  "reader": "Full 54 pages and BOOK_DATA preserved; four export payloads removed; distributable font packaging; no test products bundled",
+  "license_notice": "NOTICE.md",
+  "fonts": "Source Han Serif SC Heavy renamed subset; local original-font preferences plus embedded OFL Noto/Tinos renamed subsets; no proprietary font binaries",
+  "strokes": "Approved SVG paths; Hanzi Writer Data / Make Me a Hanzi / Arphic provenance; licenses/ARPHICPL.TXT",
+  "not_bundled": [
+    "third-party methodology source uploads",
+    "Python/browser/Poppler runtimes",
+    "full font or stroke databases",
+    "generated PDF/PNG attachments",
+    "test cases"
+  ],
+  "new_book_resources": "Explicitly supplied fonts/strokes with coverage, provenance, licenses and visual review required",
+  "known_limits": [
+    "Open fallback fonts may alter fine typography and wrapping on devices without original fonts",
+    "Actual device voices and physical print proof not performed",
+    "Historical original Poppler PNG comparison: 43 byte-identical pages, 11 pages differ in 16 pixels total; not a full-pixel identity claim for all environments"
+  ],
+  "font_fingerprints": "references/font-assets.json",
+  "publication": {
+    "date": "2026-12-02",
+    "repository_url": "https://github.com/19archan88/ac-name-book",
+    "release_url": "https://github.com/19archan88/ac-name-book/releases/tag/v1.2.0"
+  }
+}

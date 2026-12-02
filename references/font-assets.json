@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-01",
+  "modification_notice": "licenses/FONT-MODIFICATIONS.md",
+  "embedded_fonts": [
+    {
+      "css_family": "\"NamebookA5Serif\"",
+      "original_names": [
+        "Source Han Serif SC Heavy",
+        "SourceHanSerifSC-Heavy"
+      ],
+      "original_codepoints": 607,
+      "shipped_codepoints": 607,
+      "local_preference": false,
+      "sha256": "e501045de5a76c1e26e5a60725fac5c55a5ef39afa0cc851bafdbb9658b631ae"
+    },
+    {
+      "css_family": "\"NamebookA5Fallback\"",
+      "original_names": [
+        "STSong"
+      ],
+      "original_codepoints": 639,
+      "shipped_codepoints": 639,
+      "local_preference": true,
+      "sha256": "bba244c367be5a93116020ce82a327170b07f64866c3c4e88a90bc398c8ccabf"
+    },
+    {
+      "css_family": "\"NamebookA5Sans\"",
+      "original_names": [
+        "Microsoft YaHei",
+        "MicrosoftYaHei"
+      ],
+      "original_codepoints": 638,
+      "shipped_codepoints": 638,
+      "local_preference": true,
+      "sha256": "a4cdc5e2b160472b277660345647ffff879bb7e9ebe871d583d315b1c96779a9"
+    },
+    {
+      "css_family": "\"NamebookA5Roman\"",
+      "original_names": [
+        "Georgia",
+        "Georgia Italic",
+        "Georgia-Italic"
+      ],
+      "original_codepoints": 71,
+      "shipped_codepoints": 71,
+      "local_preference": true,
+      "sha256": "83d9adad347d231f8dc1380837756a2ecb64c29d04549f7e821eca139b20d836"
+    },
+    {
+      "css_family": "\"NamebookA5Serif\"",
+      "original_names": [
+        "Source Han Serif SC Heavy",
+        "SourceHanSerifSC-Heavy"
+      ],
+      "original_codepoints": 1,
+      "shipped_codepoints": 1,
+      "local_preference": false,
+      "sha256": "5cd9454af8d5ca2516e6855241dfd837f6eb9b073662aa05b20b3e5b580d39d1"
+    }
+  ],
+  "upstream_fonts": [
+    {
+      "file": "noto-serif.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+      "sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+      "whole_font_bundled": false
+    },
+    {
+      "file": "noto-sans.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "whole_font_bundled": false
+    },
+    {
+      "file": "Tinos-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/tinos/Tinos-Italic.ttf",
+      "sha256": "5942266ed398b155d7dc23e36833e7ec6be988f2439bdbeb8ef1bede808eaa91",
+      "whole_font_bundled": false
+    }
+  ]
+}

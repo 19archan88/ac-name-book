@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "book_id": null,
+  "content_version": null,
+  "current_stage": "intake",
+  "facts": [],
+  "open_questions": [],
+  "workflow": {
+    "mode": "staged",
+    "user_instruction_quote": null,
+    "instruction_source": null,
+    "waived_or_merged_stages": [],
+    "waiver_scope": null
+  },
+  "stages": {
+    "brief": {"status": "not_started"},
+    "manuscript": {"status": "not_started"},
+    "visual_sample": {"status": "not_started"},
+    "html": {"status": "not_started"},
+    "publication": {"status": "not_started"}
+  },
+  "artifacts": [],
+  "review_requests": [],
+  "decisions": [],
+  "changes": [],
+  "record_fields": {
+    "facts": ["id", "value", "status", "source", "scope"],
+    "open_questions": ["field", "reason", "required", "status"],
+    "artifacts": ["id", "version", "path", "sha256", "depends_on", "technical_status", "editorial_status", "user_status"],
+    "review_requests": ["id", "stage", "artifact_ids", "artifact_versions", "message_source", "request_text", "requested_at", "status"],
+    "decisions": ["review_request_id", "user_quote", "message_source", "decided_at", "scope", "conditions", "status"],
+    "changes": ["reason", "source", "old_version", "new_version", "affected_stages", "affected_artifacts", "recheck_status", "reconfirmation_status"]
+  }
+}
