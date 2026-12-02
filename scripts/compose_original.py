@@ -3,15 +3,20 @@ All fields are required: another child's facts never silently become defaults.
 """
 import argparse,html,json,re
 from pathlib import Path
+from art_mode import resolve_mode,page_mode
 
-def compose(library,plan):
+def compose(library,plan,art_mode=None):
+    mode,explicit_mode=resolve_mode(plan,art_mode)
     layouts=json.loads((library/'layouts.json').read_text(encoding='utf-8'));shell=(library/'shell.html').read_text(encoding='utf-8');pages=[];metadata=[];ids=set();total=len(plan['pages'])
     if plan.get('reference_case') and (plan.get('id')!='sun-shuyue' or total!=54):raise ValueError('Reference mode is reserved for the approved 54-page case')
     for n,spec in enumerate(plan['pages'],1):
         design=layouts[spec['layout']]
+        role=spec.get('page_role','cover' if n==1 and design['source_page']==1 else 'interior')
+        if role not in ('cover','interior','back_cover') or (role=='cover' and n!=1):raise ValueError('Only the first page may be the front cover')
+        is_cover=role=='cover'
         if 'content' in spec:
             if plan.get('reference_case'):raise ValueError('Reference case must use exact extracted fields')
-            if 'illustration' not in spec:raise ValueError('Semantic pages require an explicit illustration decision; use [] only for deliberate no-art pages')
+            if 'illustration' not in spec and (mode=='illustrated' or is_cover):raise ValueError('Illustrated pages and the front cover require an explicit illustration decision; use [] only for deliberate no-art pages')
             # Semantic content replaces the full copy area, so no reference family text is retained.
             fields={k:(v['value'] if 'leaf-head' in v['context'] or 'leaf-foot' in v['context'] else '') for k,v in design['fields'].items()}
             for k,v in design['fields'].items():
@@ -34,8 +39,8 @@ def compose(library,plan):
                 markup,semantic_speech=content_markup(spec['content'],plan['config']['chapter_names'].get(spec['metadata']['chapter'],''))
                 for child in list(body):body.remove(child)
                 body.text=None;body.append(dom.fromstring(markup))
-            if 'illustration' in spec:
-                for art in body.xpath('.//div[@class="art-veil"]'):art.getparent().remove(art)
+            if 'illustration' in spec and (mode=='illustrated' or is_cover):
+                for art in body.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," art-veil ")]'):art.getparent().remove(art)
                 if spec['illustration']:body.insert(0,dom.fromstring(illustration_markup(spec['illustration'])))
             raw=dom.tostring(tree,encoding='unicode')
         if design['source_page']==48 and not plan.get('reference_case'):
@@ -99,12 +104,20 @@ def compose(library,plan):
         if not plan.get('reference_case'):
             for key in ('label','chapter','source','narration','blank','adult','toc_group'):
                 if key not in meta:raise ValueError('Missing page metadata: '+key)
-        if spec.get('motif') is not None:
+        if spec.get('motif') is not None and (mode=='illustrated' or is_cover):
             path=spec['motif']
             if not re.fullmatch(r'[MmLlCcQqSsTtHhVvZz0-9., eE+\-]+',path):raise ValueError('Invalid motif path')
             raw=re.sub(r'(<path\b[^>]*class="[^"]*mother-thread[^"]*"[^>]*\bd=")[^"]*(")',lambda m:m[1]+path+m[2],raw)
+        raw=page_mode(raw,mode,is_cover)
         pages.append({'id':'leaf-'+str(n),'before':'','html':raw});metadata.append(meta)
     config=plan['config'].copy();config['id']=plan['id'];config['a4_sides']=((total+3)//4)*2
+    config['art_mode']=mode
+    first=plan['pages'][0]
+    config['cover_page']=1 if first.get('page_role','cover' if layouts[first['layout']]['source_page']==1 else 'interior')=='cover' else None
+    if explicit_mode or not plan.get('reference_case'):
+        suffix='有图版' if mode=='illustrated' else '无图版'
+        config['files']={k:str(Path(v).with_name(Path(v).stem+'_'+suffix+Path(v).suffix)) for k,v in config['files'].items()}
+        config['png_prefix']+=suffix+'_'
     if not plan.get('reference_case'):
         config.setdefault('about',[['作品定位','以姓名连接汉字、生活与亲子共读。'],['关于作者','阿昌，《姓名之书》。']])
         if not isinstance(config['about'],list) or any(not isinstance(row,list) or len(row)!=2 or any(not isinstance(v,str) for v in row) for row in config['about']):raise ValueError('About entries must be pairs of text strings')
@@ -114,14 +127,15 @@ def compose(library,plan):
             shell=shell.replace('</body>','<script type="application/json" id="book-resource-licenses">'+license_json+'</script></body>',1)
     shell=re.sub(r'<title>.*?</title>',lambda m:'<title>'+html.escape(plan['title'])+'</title>',shell,count=1,flags=re.S)
     shell=re.sub(r'(<html\b[^>]*\blang=")[^"]*',lambda m:m[1]+plan['lang'],shell,count=1)
-    return shell,{'pages':pages,'after':'','book_data':metadata,'reference_case':bool(plan.get('reference_case')),'layout_ids':[p['layout'] for p in plan['pages']]},config
+    return shell,{'pages':pages,'after':'','book_data':metadata,'reference_case':bool(plan.get('reference_case')),'art_mode':mode,'export_profile':'reference_exact' if plan.get('reference_case') and not explicit_mode else 'shared','layout_ids':[p['layout'] for p in plan['pages']]},config
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('plan',type=Path);ap.add_argument('--library',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--font',type=Path);ap.add_argument('--font-index',type=int,default=0);ap.add_argument('--sans-font',type=Path);ap.add_argument('--sans-font-index',type=int,default=0)
     ap.add_argument('--fallback-font',type=Path,action='append',default=[])
+    ap.add_argument('--art-mode',choices=('illustrated','cover_only'))
     a=ap.parse_args()
     if a.out.exists():raise ValueError('Output project already exists')
-    plan=json.loads(a.plan.read_text(encoding='utf-8'));shell,data,config=compose(a.library,plan)
+    plan=json.loads(a.plan.read_text(encoding='utf-8'));shell,data,config=compose(a.library,plan,a.art_mode)
     if not plan.get('reference_case'):
         if not a.font:raise ValueError('New books require an explicit font with verified character coverage')
         from publication_core import font_css

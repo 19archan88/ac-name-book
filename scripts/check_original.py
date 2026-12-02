@@ -5,9 +5,21 @@ import pymupdf as fitz
 from playwright.sync_api import sync_playwright
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('publication',type=Path);ap.add_argument('--browser',required=True);ap.add_argument('--expected-name',required=True);ap.add_argument('--expected-pages',type=int,required=True);a=ap.parse_args();r=a.publication;n=a.expected_pages
+    ap=argparse.ArgumentParser();ap.add_argument('publication',type=Path);ap.add_argument('--browser',required=True);ap.add_argument('--expected-name',required=True);ap.add_argument('--expected-pages',type=int,required=True);ap.add_argument('--expected-art-mode',choices=('illustrated','cover_only'));a=ap.parse_args();r=a.publication;n=a.expected_pages
     source=(r/'book.html').read_text(encoding='utf-8');config=json.loads(re.search(r'id="reader-config">(.*?)</script>',source,re.S)[1]);metadata=json.loads(re.search(r'const BOOK_DATA=(\[.*?\]);',source,re.S)[1])
     assert len(metadata)==n
+    mode=config.get('art_mode','illustrated')
+    assert mode in ('illustrated','cover_only')
+    if a.expected_art_mode:assert mode==a.expected_art_mode,'Illustration mode mismatch'
+    if mode=='cover_only':
+        from lxml import html
+        template=re.search(r'<template\b[^>]*id="sourceLeaves"[^>]*>(.*?)</template>',source,re.S)[1]
+        leaves=html.fragments_fromstring(template)
+        articles=[e for e in leaves if not isinstance(e,str) and e.tag=='article']
+        assert len(articles)==n
+        for index,article in enumerate(articles):
+            if index+1==config.get('cover_page',1):continue
+            assert not article.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," art-veil ") or @data-art-role="narrative"]'),'Interior narrative art remains'
     for key,file in [('markdown','manuscript.md'),('a5pdf','a5.pdf'),('a4pdf','a4.pdf'),('pngzip','png.zip')]:assert base64.b64decode(re.search(r'id="resource-'+key+'"[^>]*>(.*?)</script>',source,re.S)[1])==(r/file).read_bytes()
     with zipfile.ZipFile(r/'png.zip') as z:
         assert len(z.namelist())==n

@@ -15,6 +15,9 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('project',type=Path);ap.add_argument('--manuscript',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--browser',required=True);a=ap.parse_args();r=a.project
     if a.out.exists() and any(a.out.iterdir()):raise ValueError('Use an empty output directory')
     data=json.loads((r/'reader-pages.json').read_text(encoding='utf-8'));config=json.loads((r/'reader-config.json').read_text(encoding='utf-8'));shell=(r/'reader-shell.html').read_text(encoding='utf-8');md=a.manuscript.read_bytes();norm=lambda s:re.sub(r'\s+','',s)
+    mode=data.get('art_mode',config.get('art_mode','illustrated'))
+    if mode not in ('illustrated','cover_only') or config.get('art_mode',mode)!=mode:raise ValueError('Project/config illustration mode mismatch')
+    calibrated=data.get('reference_case') and data.get('export_profile','reference_exact')=='reference_exact'
     if len(data['pages'])!=len(data['book_data']):raise ValueError('Page/metadata mismatch')
     manuscript=norm(md.decode('utf-8-sig'));missing=[]
     for n,p in enumerate(data['pages'],1):
@@ -42,11 +45,11 @@ def main():
         tip_collisions=p.evaluate('''()=>[...document.querySelectorAll('#printMount>.leaf-frame')].flatMap((f,i)=>{const tip=f.querySelector('.parent-reading-tip');if(!tip)return[];const t=tip.getBoundingClientRect();return [...f.querySelectorAll('.leaf-body p,.leaf-body h2,.leaf-body table,.leaf-body .writing-prompts,.leaf-body .v56-practice')].filter(e=>!e.closest('.parent-reading-tip')).filter(e=>{const r=e.getBoundingClientRect();return r.left<t.right&&r.right>t.left&&r.top<t.bottom&&r.bottom>t.top}).map(e=>({page:i+1,text:e.textContent.slice(0,60)}))})''')
         if tip_collisions:raise ValueError('Reading tip overlaps reading content; split or recompose the page: '+json.dumps(tip_collisions,ensure_ascii=False))
         browser_pdf=a.out/'a5.pdf'
-        if data.get('reference_case'):
+        if calibrated:
             (a.out/'_render').mkdir();browser_pdf=a.out/'_render/browser-a5.pdf'
         p.pdf(path=str(browser_pdf),prefer_css_page_size=True,print_background=True);b.close()
     export_calibration=None
-    if data.get('reference_case'):
+    if calibrated:
         from pdf_export_profile import normalize
         export_calibration=normalize(browser_pdf,a.out/'a5.pdf',r/'export-geometry.json',data['layout_ids'])
     # Exact-reference mode retains the approved PDF's own edge geometry.
@@ -68,7 +71,7 @@ def main():
     pdf.close();(a.out/'manuscript.md').write_bytes(md)
     for key,name in [('a5pdf','a5.pdf'),('a4pdf','a4.pdf'),('pngzip','png.zip')]:payloads[key]=(a.out/name).read_bytes()
     (a.out/'book.html').write_text(assemble(shell,data,config,payloads),encoding='utf-8',newline='')
-    report={'pages':len(data['pages']),'dpi':300,'all_attachments_rebuilt':True,'source_files':{n:hashlib.sha256((r/n).read_bytes()).hexdigest() for n in ['reader-pages.json','reader-shell.html','reader-config.json']},'manuscript_sha256':hashlib.sha256(md).hexdigest(),'imposition':order,'paragraph_coverage':'pass','footer_overlap_check':'pass','export_calibration':export_calibration,'print_blank_pages':print_blanks,'visual_review':'pending','product_quality':'unreviewed; technical export does not establish approved-product quality','formal_candidate_ready':False,'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in a.out.iterdir() if p.is_file()}}
+    report={'art_mode':mode,'export_profile':data.get('export_profile','reference_exact' if calibrated else 'shared'),'pages':len(data['pages']),'dpi':300,'all_attachments_rebuilt':True,'source_files':{n:hashlib.sha256((r/n).read_bytes()).hexdigest() for n in ['reader-pages.json','reader-shell.html','reader-config.json']},'manuscript_sha256':hashlib.sha256(md).hexdigest(),'imposition':order,'paragraph_coverage':'pass','footer_overlap_check':'pass','export_calibration':export_calibration,'print_blank_pages':print_blanks,'visual_review':'pending','product_quality':'unreviewed; technical export does not establish approved-product quality','formal_candidate_ready':False,'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in a.out.iterdir() if p.is_file()}}
     (a.out/'publication.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');print('Rebuilt all original-layout attachments: '+str(len(data['pages']))+' pages')
 
 if __name__=='__main__':main()

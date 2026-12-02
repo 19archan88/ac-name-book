@@ -2,7 +2,7 @@
 
 为孩子创作可共读、可珍藏的姓名故事书。将姓名字义、家庭记忆和父母心愿组织成“始—来—在—去—终”的完整故事，并制作离线阅读器与实体出版文件。
 
-当前版本 **v1.2.0**。仓库：[19archan88/ac-name-book](https://github.com/19archan88/ac-name-book)；[下载正式安装包](https://github.com/19archan88/ac-name-book/releases/tag/v1.2.0)。正式包只含孙书悦参考案例：完整54页HTML阅读器和独立Markdown内容稿。参考HTML不内嵌可再生成的PDF、PNG、Markdown附件；阅读、目录、放大、书写演示、朗读及浏览器打印保留。新书的成套出版与下载能力仍保留。
+当前版本 **v1.3.0**。仓库：[19archan88/ac-name-book](https://github.com/19archan88/ac-name-book)；[下载正式安装包](https://github.com/19archan88/ac-name-book/releases/tag/v1.3.0)。正式包只含孙书悦参考案例：完整54页HTML阅读器和独立Markdown内容稿。参考HTML不内嵌可再生成的PDF、PNG、Markdown附件；阅读、目录、放大、书写演示、朗读及浏览器打印保留。新书的成套出版与下载能力仍保留。
 
 ## 安装与调用
 
@@ -19,6 +19,12 @@
 默认在三个节点交付具体版本供确认：正式写故事前的“已知信息＋创作思路”简报、排版前的完整文字稿、全书自查后的完整HTML。每次都说明可随时提出修改意见，包括已确认部分。新母题或重大视觉变化时可增加代表页确认，约定PDF/PNG出版时验收对应成套文件；可合并审阅，不逐页反复问。
 
 已确认内容沿用，重大修改只补审影响范围；用户明确要求直接完成或改变节奏时遵从，并保留真实确认状态。确认机制由调用技能的助手执行，出版脚本不会自行进行用户对话，也不会把自动检查写成用户接受。细则见[协作规则](references/collaboration.md)。
+
+## 有图版与无图版
+
+创作简报阶段会提醒选择。两版共用文字、排版和阅读器：有图版显示封面和内页叙事图形；无图版保留相同封面，移除内页插图、生命线、意象线条及光点，原位置留白，不移动文字或改变分页。文化竖线、提示线、字帖和笔顺等功能图形保留。未决定时可先看同页对照。
+
+新书计划必须指定 `art_mode: illustrated`（有图）或 `art_mode: cover_only`（无图），也可通过 `--art-mode` 传入；无图版无需生成内页插图。每版PDF/PNG由本版重新生成，下载名带版本后缀。详见[两种插图模式](references/art-modes.md)。
 
 ## 制作环境
 
@@ -41,7 +47,7 @@ python scripts/preflight.py --browser /absolute/path/to/chrome
 
 ```text
 python scripts/describe_layout.py
-python scripts/compose_original.py book-plan.json --library assets/original-layouts --font /path/to/serif.ttf --sans-font /path/to/sans.ttf --out new-project
+python scripts/compose_original.py book-plan.json --library assets/original-layouts --art-mode illustrated --font /path/to/serif.ttf --sans-font /path/to/sans.ttf --out new-project
 python scripts/rebuild_original.py new-project --manuscript confirmed.md --out publication --browser /path/to/chrome
 python scripts/check_original.py publication --browser /path/to/chrome --expected-name 姓名 --expected-pages 页数
 ```
@@ -61,4 +67,4 @@ python scripts/rebuild_original.py reference-project --manuscript "examples/sun-
 
 主线字体保留原成品的思源宋体Heavy字形。原成品中的华文宋体、微软雅黑和Georgia字体二进制已移除，优先调用读者设备已安装的对应字体，内嵌Noto及Tinos开源子集作为离线后备。没有原字体的设备上细部字形和换行可能不同；不承诺跨设备逐像素一致。使用原字体制作网页时，应另行取得适用授权，不能因本机已安装就打包分发。
 
-技术依据与实际限制见 [验证状态](references/validation-status.md)。正式源码与安装包发布于上述GitHub仓库和v1.2.0 Release；资源许可、协作流程和实际验证范围随包提供。
+技术依据与实际限制见 [验证状态](references/validation-status.md)。正式源码与安装包发布于上述GitHub仓库和v1.3.0 Release；资源许可、协作流程和实际验证范围随包提供。

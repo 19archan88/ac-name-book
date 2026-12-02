@@ -1,0 +1,110 @@
+{
+  "pages": 54,
+  "same_cover_and_nonart_markup": true,
+  "same_narration": true,
+  "same_reader_shell": true,
+  "same_nonart_text_geometry": [
+    "print",
+    "desktop",
+    "desktop_double",
+    "zoom_150",
+    "320",
+    "390"
+  ],
+  "javascript_errors": {
+    "illustrated": [],
+    "cover_only": []
+  },
+  "scope": "Project-page layout comparison; run check_original.py separately on each full publication",
+  "interior_art_layers_removed": 49,
+  "pdf_page_sizes_same": true,
+  "unchanged_page_96dpi_pixels_identical": [
+    1,
+    50,
+    51,
+    52,
+    54
+  ],
+  "illustrated_publication": {
+    "name": "孙书悦",
+    "pages": 54,
+    "pdf_sizes_and_counts": "pass",
+    "embedded_resources": "pass",
+    "zip_matches_png": "pass",
+    "directory_and_last_page": "pass",
+    "download_bytes_and_name": "pass",
+    "unique_page_and_svg_ids": "pass",
+    "mobile_width": "pass",
+    "speech_request_and_stop": "pass",
+    "actual_device_voice": "not tested",
+    "javascript_errors": [],
+    "visual_review": "requires image inspection"
+  },
+  "cover_only_publication": {
+    "name": "孙书悦",
+    "pages": 54,
+    "pdf_sizes_and_counts": "pass",
+    "embedded_resources": "pass",
+    "zip_matches_png": "pass",
+    "directory_and_last_page": "pass",
+    "download_bytes_and_name": "pass",
+    "unique_page_and_svg_ids": "pass",
+    "mobile_width": "pass",
+    "speech_request_and_stop": "pass",
+    "actual_device_voice": "not tested",
+    "javascript_errors": [],
+    "visual_review": "requires image inspection"
+  },
+  "visual_review": "Viewed all 54 cover-only pages in full-page contact sheets and enlarged writing page; functional learning and tip graphics retained.",
+  "new_book_pair": {
+    "pages": 4,
+    "same_cover_and_nonart_markup": true,
+    "same_narration": true,
+    "same_reader_shell": true,
+    "same_nonart_text_geometry": [
+      "print",
+      "desktop",
+      "desktop_double",
+      "zoom_150",
+      "320",
+      "390"
+    ],
+    "javascript_errors": {
+      "illustrated": [],
+      "cover_only": []
+    },
+    "scope": "Project-page layout comparison; run check_original.py separately on each full publication"
+  },
+  "illustrated_new_book_publication": {
+    "name": "孙书悦",
+    "pages": 4,
+    "pdf_sizes_and_counts": "pass",
+    "embedded_resources": "pass",
+    "zip_matches_png": "pass",
+    "directory_and_last_page": "pass",
+    "download_bytes_and_name": "pass",
+    "unique_page_and_svg_ids": "pass",
+    "mobile_width": "pass",
+    "speech_request_and_stop": "pass",
+    "actual_device_voice": "not tested",
+    "javascript_errors": [],
+    "visual_review": "requires image inspection"
+  },
+  "cover_only_new_book_publication": {
+    "name": "孙书悦",
+    "pages": 4,
+    "pdf_sizes_and_counts": "pass",
+    "embedded_resources": "pass",
+    "zip_matches_png": "pass",
+    "directory_and_last_page": "pass",
+    "download_bytes_and_name": "pass",
+    "unique_page_and_svg_ids": "pass",
+    "mobile_width": "pass",
+    "speech_request_and_stop": "pass",
+    "actual_device_voice": "not tested",
+    "javascript_errors": [],
+    "visual_review": "requires image inspection"
+  },
+  "new_book_print_blank_preserved": true,
+  "font_subsets_reproducible": true
+}

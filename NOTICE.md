@@ -1,6 +1,6 @@
 # 许可与资源来源
 
-Copyright © 2026 阿昌。v1.2.0，2026-12-01。
+Copyright © 2026 阿昌。v1.3.0，2026-12-02。
 
 - `scripts/`、阅读器HTML/CSS/JavaScript程序：GNU Affero General Public License 3.0 only，全文见 `LICENSE`。分发修改版及提供网络程序服务时请遵循该许可的源码提供要求。
 - `SKILL.md`、`references/`中的自有说明、原创文学正文及原创SVG美术：Creative Commons Attribution 4.0 International，全文见 `licenses/CC-BY-4.0.txt`。署名“阿昌｜《姓名之书》”，提供许可链接并说明修改。被引用的历史文献、第三方方法及资源仍属于各自权利人；本授权不覆盖其原著。

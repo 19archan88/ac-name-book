@@ -19,11 +19,17 @@ python scripts/describe_layout.py layout-13
 
 fields的f编号是机器字段；写作应先完成自己的故事，再把文字安排进合适的版式与位置。不要为了填满原案例字段编造经历；可选字段明确填空，较长内容增加页面。正文、成人旁白与图形说明依context辨认，并与metadata.narration核对。
 
+## 有图与无图模式
+
+新计划顶层明确art_mode=illustrated或cover_only，或传--art-mode；未选择时程序报错。见art-modes.md。无图版内页语义content无需illustration，已有内页插图参数不执行；封面保留，学习与提示SVG不移除。page_role可为cover/interior/back_cover，只有第一页可设cover。
+
+两模式从相同页面计划输出，文件名后缀区分，分别出版。可用 `python scripts/check_art_pair.py project-illustrated project-cover-only --browser /path/to/chrome --out pair-check` 验证全部页面非插图文字几何、旁白、外壳及手机/打印排版相同。原例未指定模式的历史复现仍沿用专用几何校准，显式双模式共用浏览器出版路径，不强套旧插图绘制树。
+
 ## 页面计划
 
 完整参考计划位于assets/original-layouts/reference-plan.json。该文件包含原案例的54页和1,004个明确内容字段，用于回归，不作为新家庭的隐含输入。
 
-新计划顶层包含id、title、lang、reference_case=false、config和pages。config包含chapter_names、unit_labels、files、name、storage_key和png_prefix。每页指定layout、独立id、fields以及metadata。metadata必须明确给出label、chapter、source、narration、blank、adult、toc_group，实际页码由程序生成。
+新计划顶层包含id、title、lang、art_mode、reference_case=false、config和pages。config包含chapter_names、unit_labels、files、name、storage_key和png_prefix。每页指定layout、独立id、fields以及metadata。metadata必须明确给出label、chapter、source、narration、blank、adult、toc_group，实际页码由程序生成。
 
 ```text
 python scripts/compose_original.py book-plan.json --library assets/original-layouts --font /path/to/verified-serif.ttf --sans-font /path/to/verified-sans.ttf --out new-project

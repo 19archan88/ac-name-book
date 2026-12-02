@@ -27,7 +27,8 @@ def font_css(font_path, text, font_index, family='BookFont', fallback_fonts=()):
     from fontTools import subset
     missing={ord(c) for c in text if not c.isspace()};rules=[]
     for path,index in [(font_path,font_index),*((p,0) for p in fallback_fonts)]:
-        font=TTFont(path,fontNumber=index);available=missing.intersection(font.getBestCmap())
+        font=TTFont(path,fontNumber=index);font.recalcTimestamp=False
+        available=missing.intersection(font.getBestCmap())
         if not available:font.close();continue
         options=subset.Options();options.name_IDs=['*'];options.name_legacy=True;options.name_languages=['*']
         sub=subset.Subsetter(options=options);sub.populate(unicodes=available);sub.subset(font)
